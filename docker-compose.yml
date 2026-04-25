@@ -1,0 +1,18 @@
+services:
+  forge:
+    build: .  # Tells Compose to use the Dockerfile in this folder
+    container_name: jebr-forge-app
+    ports:
+      - "7860:7860"
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+    volumes:
+      # This is where your 'state' lives
+      - ./models:/app/models
+      - ./outputs:/app/outputs
+    restart: unless-stopped
